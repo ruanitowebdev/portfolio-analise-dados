@@ -7,7 +7,7 @@ Sou analista de dados com 1 ano de experiência em operações de telemarketing,
 
 Neste repositório reúno projetos com **dados fictícios e públicos** que mostram como transformo planilhas soltas em relatórios claros e automatizados.
 
-📩 **Contato:** [meu perfil no 99Freelas](COLE-AQUI-O-LINK) · [LinkedIn](COLE-AQUI-O-LINK)
+📩 **Contato:** [meu perfil no 99Freelas](https://www.99freelas.com.br/user/ruanito-amaral-mota) · [LinkedIn](https://www.linkedin.com/in/ruanito-amaral-mota-b74714221/)
 
 ---
 
@@ -91,4 +91,4 @@ No projeto 1, a mesma necessidade foi entregue nas duas versões.
 
 Me conte o que você precisa acompanhar e eu te mostro, sem complicação, o melhor caminho.
 
-📩 [Fale comigo no 99Freelas](COLE-AQUI-O-LINK)
+📩 [Fale comigo no 99Freelas](https://www.99freelas.com.br/user/ruanito-amaral-mota)
