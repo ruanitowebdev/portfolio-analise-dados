@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Baking_call_Reports"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4da3609b-6896-4c48-b498-28d1f9b7d685"
+  }
+}
