@@ -2,7 +2,7 @@ import sqlite3
 
 
 
-class Banco_de_dados :
+class BancoDeDados :
     """
      o banco de dados para tratar dados do projeto
     """
@@ -39,11 +39,13 @@ class Banco_de_dados :
 
     def createtable(self ,tablename, columns):
         """CRIANDO TABELAS NO BANCO DE DADOS"""
+        columns_str = self.columns_str(columns)
+
         cursor = self.db.cursor()
         cursor.execute(
             f"""
                 CREATE TABLE IF NOT EXISTS {tablename} (
-                    {columns}
+                    {columns_str}
                 )
             """
         )
