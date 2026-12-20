@@ -1,10 +1,11 @@
 import sqlite3
 
-"""
-Criando o banco de dados e tabelas do projeto
-"""
+
 
 class Banco_de_dados :
+    """
+     o banco de dados para tratar dados do projeto
+    """
     def __init__(self , nome):
         self.db = sqlite3.connect(f"{nome}.db")
 
@@ -17,24 +18,24 @@ class Banco_de_dados :
         x=0
         values = ""
         for e in lista:
-            x+=1
-            if(x ==len(lista) ) :
+            x+=1           
+            if x ==len(lista)  :
                 values+=f"{e}  {lista[e]}"
             else :
                 values+=(f"{e}  {lista[e]},")
         return values
-    
+
     def values_str(self, lista:list) -> str:
-            """Transforma uma lista em string valida para criar tables"""
-            x=0
-            values = ""
-            for e in lista:
-                x+=1
-                if(x ==len(lista) ) :
-                    values+=f"{e}  {lista[e]}"
-                else :
-                    values+=(f"{e}  {lista[e]},")
-            return values            
+        """Transforma uma lista em string valida para criar tables"""
+        x=0
+        values = ""
+        for e in lista:
+            x+=1
+            if x ==len(lista)  :
+                values+=f"{e}  {lista[e]}"
+            else :
+                values+=(f"{e}  {lista[e]},")
+        return values            
 
     def createtable(self ,tablename, columns):
         """CRIANDO TABELAS NO BANCO DE DADOS"""
@@ -58,3 +59,5 @@ class Banco_de_dados :
                 DROP TABLE IF EXISTS {tablename} 
             """
         )
+        self.db.commit()
+        cursor.close()
