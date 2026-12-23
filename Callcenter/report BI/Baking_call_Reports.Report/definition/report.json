@@ -24,6 +24,19 @@
           }
         }
       }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
     ]
   },
   "resourcePackages": [
@@ -35,6 +48,22 @@
           "name": "CY26SU02",
           "path": "BaseThemes/CY26SU02.json",
           "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Capa8388746344132575.png",
+          "path": "Capa8388746344132575.png",
+          "type": "Image"
+        },
+        {
+          "name": "Slide_16_9_-_17121445257600797.png",
+          "path": "Slide_16_9_-_17121445257600797.png",
+          "type": "Image"
         }
       ]
     }
