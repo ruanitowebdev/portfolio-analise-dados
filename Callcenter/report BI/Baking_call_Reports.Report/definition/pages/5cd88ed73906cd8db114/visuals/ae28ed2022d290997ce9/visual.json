@@ -3,11 +3,11 @@
   "name": "ae28ed2022d290997ce9",
   "position": {
     "x": 12.812202097235462,
-    "y": 708.33174451858906,
-    "z": 1,
-    "height": 322.13536701620592,
+    "y": 744.93803622497614,
+    "z": 1000,
+    "height": 285.52907530981884,
     "width": 1852.278360343184,
-    "tabOrder": 1
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "lineStackedColumnComboChart",
@@ -23,11 +23,11 @@
                       "Entity": "Bankin_call_data"
                     }
                   },
-                  "Property": "faixa etaria"
+                  "Property": "job"
                 }
               },
-              "queryRef": "Bankin_call_data.faixa etaria",
-              "nativeQueryRef": "faixa etaria",
+              "queryRef": "Bankin_call_data.job",
+              "nativeQueryRef": "job",
               "active": true
             }
           ]
@@ -36,45 +36,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Bankin_call_data"
-                        }
-                      },
-                      "Property": "balance"
+                    "SourceRef": {
+                      "Entity": "_Medidas"
                     }
                   },
-                  "Function": 1
+                  "Property": "acordos_fechados"
                 }
               },
-              "queryRef": "Avg(Bankin_call_data.balance)",
-              "nativeQueryRef": "Média de balance1"
-            }
-          ]
-        },
-        "Y2": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Bankin_call_data"
-                        }
-                      },
-                      "Property": "balance"
-                    }
-                  },
-                  "Function": 1
-                }
-              },
-              "queryRef": "Avg(Bankin_call_data.balance)",
-              "nativeQueryRef": "Média de balance1"
+              "queryRef": "_Medidas.acordos_fechados",
+              "nativeQueryRef": "acordos_fechados"
             }
           ]
         }
@@ -83,18 +55,13 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Measure": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Bankin_call_data"
-                      }
-                    },
-                    "Property": "balance"
+                  "SourceRef": {
+                    "Entity": "_Medidas"
                   }
                 },
-                "Function": 1
+                "Property": "acordos_fechados"
               }
             },
             "direction": "Descending"
@@ -128,27 +95,6 @@
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "showSeries": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "15D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Avg(Bankin_call_data.balance)"
           }
         }
       ],
@@ -214,30 +160,12 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#254023'"
+                      "Value": "'#83CE7F'"
                     }
                   }
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#7B9F0A'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Avg(Bankin_call_data.balance)"
           }
         }
       ],
@@ -298,6 +226,19 @@
     },
     "visualContainerObjects": {
       "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
         {
           "properties": {
             "show": {

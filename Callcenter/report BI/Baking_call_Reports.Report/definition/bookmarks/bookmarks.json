@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "32ac9d8de87ee0d709dd",
+      "displayName": "Menu_re01",
+      "children": [
+        "0102aa2676886d080626",
+        "db59c560ada358755075"
+      ]
+    }
+  ]
+}

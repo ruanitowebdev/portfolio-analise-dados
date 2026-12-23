@@ -10,9 +10,10 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["Bankin_call_data"]
+annotation PBI_QueryOrder = ["Bankin_call_data","_Medidas"]
 
 ref table Bankin_call_data
+ref table _Medidas
 
 ref cultureInfo pt-BR
 

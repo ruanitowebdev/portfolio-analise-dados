@@ -14,7 +14,7 @@
               "name": {
                 "expr": {
                   "Literal": {
-                    "Value": "'Slide 16_9 - 1.png'"
+                    "Value": "'Slide 16_9 - 1 (2).png'"
                   }
                 }
               },
@@ -23,7 +23,7 @@
                   "ResourcePackageItem": {
                     "PackageName": "RegisteredResources",
                     "PackageType": 1,
-                    "ItemName": "Slide_16_9_-_17121445257600797.png"
+                    "ItemName": "Slide_16_9_-_1_(2)2359556927191483.png"
                   }
                 }
               },
@@ -46,5 +46,6 @@
         }
       }
     ]
-  }
+  },
+  "visibility": "HiddenInViewMode"
 }

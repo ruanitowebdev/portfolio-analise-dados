@@ -61,8 +61,8 @@
           "type": "Image"
         },
         {
-          "name": "Slide_16_9_-_17121445257600797.png",
-          "path": "Slide_16_9_-_17121445257600797.png",
+          "name": "Slide_16_9_-_1_(2)2359556927191483.png",
+          "path": "Slide_16_9_-_1_(2)2359556927191483.png",
           "type": "Image"
         }
       ]
@@ -74,6 +74,7 @@
     "defaultDrillFilterOtherVisuals": true,
     "allowChangeFilterTypes": true,
     "useEnhancedTooltips": true,
+    "filterPaneHiddenInEditMode": true,
     "useDefaultAggregateDisplayName": true
   }
 }

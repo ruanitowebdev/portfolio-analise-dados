@@ -1,0 +1,42 @@
+table _Medidas
+	lineageTag: 429d4f61-95a8-4aee-b2d0-0d7b1ee1cfd6
+
+	measure 'Salario médio' = AVERAGE(Bankin_call_data[balance])
+		lineageTag: 1e46048a-acf1-48b5-ab8e-5241ef7b4fbb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure acordos_fechados = CALCULATE(Count(Bankin_call_data[y]) , Bankin_call_data[y]= "yes")
+		formatString: 0
+		lineageTag: b9e6c049-7462-404d-a520-ebc0e758642d
+
+	measure '% Conversão' =
+			
+			var total = count(Bankin_call_data[y])
+			var convertido = [acordos_fechados]
+			return
+			    divide(convertido , total)
+		lineageTag: e9772133-b3ef-4022-b135-41db510d8645
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'contratos perdidos' = calculate(count(Bankin_call_data[y]) , Bankin_call_data[y] = "no")
+		formatString: 0
+		lineageTag: 6462f2e9-1dc3-4938-bc99-2e1ddc7bef0a
+
+	measure 'Emprestimo pessoal' = calculate(count(Bankin_call_data[loan]) , Bankin_call_data[loan] = "yes")
+		formatString: 0
+		lineageTag: 44225616-72b0-40a5-96c2-5182dcd19cd7
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

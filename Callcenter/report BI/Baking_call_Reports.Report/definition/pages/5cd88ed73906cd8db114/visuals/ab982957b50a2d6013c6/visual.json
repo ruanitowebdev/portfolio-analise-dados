@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "ab982957b50a2d6013c6",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 10000,
+    "height": 796.92050209205013,
+    "width": 1919.9999999999998,
+    "tabOrder": 9007
+  },
+  "visualGroup": {
+    "displayName": "Menu",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}
