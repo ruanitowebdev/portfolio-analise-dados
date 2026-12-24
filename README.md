@@ -15,9 +15,9 @@ Neste repositório reúno projetos com **dados fictícios e públicos** que most
 
 | # | Projeto | Ferramentas | O que responde |
 |---|---------|-------------|----------------|
-| 1 | [Operação de Telemarketing](./01-operacao-telemarketing) | SQLite, SQL, Excel (VBA e Power Query), Power BI | Quem está abaixo da meta? Como evolui a produtividade por equipe e por período? |
-| 2 | [Comercial e Vendas](./02-comercial-vendas) | Power BI | Como as vendas evoluem por período e por vendedor? |
-| 3 | [Financeiro](./03-financeiro) | Excel (VBA e Power Query) | Qual a receita, o custo e a margem mês a mês? |
+| 1 | [Operação de Telemarketing](./01-operacao-telemarketing) | SQLite, SQL, Excel (VBA e Power Query), Power BI | volumetria de tentativas % conversão sobre contatos , canais de contato , faixa etária de contatos com resultado positivo e  cargos com maior fechamento de contratos? Como evolui a produtividade por equipe e por período? |
+| 2 | [Comercial e Vendas](./02-comercial-vendas) | Power BI | Como as vendas evoluem filtros para maior analise e cruzamento eficiênte dos dados? |
+| 3 | [Financeiro](./03-financeiro) | Excel (VBA e Power Query) | Qual a conversão por esforço / ligações? |
 
 > 🖼️ *Adicione aqui um print de cada dashboard assim que estiverem prontos.*
 
