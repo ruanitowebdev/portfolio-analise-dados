@@ -1,94 +1,102 @@
-# portfolio-analise-dados
-Portfólio de análise de dados: dashboards em Power BI e relatórios automatizados em Excel (VBA e Power Query) com KPIs, metas, produtividade e financeiro. Dados fictícios ou públicos.
+# 📞 Análise de Campanhas de Telemarketing Bancário
 
-# 📊 Portfólio de Dados
+Projeto de portfólio que leva uma base de **45.211 registros** do Excel até um banco SQLite com **Python** e entrega a análise em duas versões: **Excel** e **Power BI**.
 
-Sou analista de dados com 1 ano de experiência em operações de telemarketing, criando relatórios financeiros, de produtividade e de KPIs em ambientes de alto volume de dados e metas diárias.
+## 🎯 Objetivo
 
-Neste repositório reúno projetos com **dados fictícios e públicos** que mostram como transformo planilhas soltas em relatórios claros e automatizados.
+Demonstrar, em um fluxo completo, conhecimentos em **Python, SQL, Excel e Power BI**, respondendo perguntas como:
 
-📩 **Contato:** [meu perfil no 99Freelas](https://www.99freelas.com.br/user/ruanito-amaral-mota) · [LinkedIn](https://www.linkedin.com/in/ruanito-amaral-mota-b74714221/)
+- Qual é a taxa de conversão da campanha?
+- Quais canais de contato, profissões e faixas etárias geram mais contratos?
+- Como o perfil do cliente (estado civil, escolaridade, empréstimo) se relaciona com o resultado?
 
----
+## 🔄 Fluxo do projeto
 
-## 🗂️ Projetos
+```mermaid
+flowchart LR
+    A[Excel<br>base original] -->|Python + pandas| B[(SQLite)]
+    B -->|ODBC + Power Query| C[Relatório em Excel]
+    B -->|ODBC| D[Dashboard em Power BI]
+```
 
-| # | Projeto | Ferramentas | O que responde |
-|---|---------|-------------|----------------|
-| 1 | [Operação de Telemarketing](./01-operacao-telemarketing) | SQLite, SQL, Excel (VBA e Power Query), Power BI | volumetria de tentativas % conversão sobre contatos , canais de contato , faixa etária de contatos com resultado positivo e  cargos com maior fechamento de contratos? Como evolui a produtividade por equipe e por período? |
-| 2 | [Comercial e Vendas](./02-comercial-vendas) | Power BI | Como as vendas evoluem filtros para maior analise e cruzamento eficiênte dos dados? |
-| 3 | [Financeiro](./03-financeiro) | Excel (VBA e Power Query) | Qual a conversão por esforço / ligações? |
+## 🛠️ O que foi aplicado
 
-> 🖼️ *Adicione aqui um print de cada dashboard assim que estiverem prontos.*
+| Ferramenta | Aplicação |
+|---|---|
+| **Python** | Leitura e carga dos dados com pandas, classe própria para o banco, caminhos com `pathlib` e logs |
+| **SQL (SQLite)** | Criação da tabela com tipos definidos e armazenamento da base analítica |
+| **Excel** | Power Query, tabelas dinâmicas, gráficos e macro VBA para atualizar o relatório |
+| **Power BI** | Conexão ODBC, medidas em DAX, coluna calculada, segmentações, indicadores e navegação por botões (formato `.pbip`) |
 
-<!-- ![Operação](./01-operacao-telemarketing/prints/dashboard.png) -->
+## 📈 Principais resultados
 
----
+A campanha fechou **5.289 contratos**, uma conversão de **11,7%**.
 
-## 🛠️ Ferramentas
+| Recorte | Destaque |
+|---|---|
+| Canal de contato | Celular: 14,9% de conversão e o maior volume de contratos (4.369) |
+| Profissão | `management` lidera em contratos (1.301); `retired` se destaca em conversão (22,8%) |
+| Faixa etária | 35+ tem mais contratos (3.309); 18 a 24 anos converte melhor (25,6%) |
 
-- **Power BI:** modelagem de dados, medidas em DAX e dashboards
-- **Excel:** automação com VBA e Power Query
-- **SQL (SQLite):** modelagem, views de KPIs e consultas analíticas
-- **Python:** geração da base fictícia de operação
+> Os resultados são descritivos e não indicam, por si só, relação de causa e efeito.
 
----
+## 🔎 Consulta SQL de exemplo
+
+```sql
+SELECT contact                                  AS canal,
+       COUNT(*)                                 AS registros,
+       SUM(y = 'yes')                           AS contratos,
+       ROUND(100.0 * AVG(y = 'yes'), 1)         AS conversao_pct
+FROM Bankin_call_data
+GROUP BY contact
+ORDER BY contratos DESC;
+```
 
 ## 🧱 Estrutura do repositório
 
 ```
-portfolio-dados/
-├── README.md
-├── 01-operacao-telemarketing/
-│   ├── README.md
-│   ├── dados/        (gerar_base.py e banco SQLite)
-│   ├── sql/          (schema, views e consultas)
-│   ├── excel/        (planilha automatizada)
-│   └── powerbi/      (dashboard e prints)
-├── 02-comercial-vendas/
-└── 03-financeiro/
+portfolio-analise-dados/
+├── main.py                  # carrega a base no SQLite
+├── BaseAnalitica.db         # banco já carregado
+├── pyproject.toml / uv.lock # dependências
+├── Callcenter/
+│   ├── dataset/             # base original e dicionário de dados
+│   ├── dbsql/               # classe do banco, carga e notebook de testes
+│   ├── report Excel/        # relatório .xlsx e versão .xlsm com macro
+│   └── report BI/           # projeto Power BI (.pbip)
+├── layouts/                 # fundos e capa dos relatórios
+└── src/analise_de_dados/    # pacote inicial do projeto
 ```
 
----
+## ▶️ Como reproduzir
 
-## ▶️ Como reproduzir o projeto 1
+**Pré-requisitos:** Python 3.14+, [uv](https://docs.astral.sh/uv/), Excel e Power BI Desktop (Windows) e um driver ODBC para SQLite.
 
 1. Clone o repositório:
    ```bash
-   git clone COLE-AQUI-A-URL-DO-REPOSITORIO
-   cd portfolio-dados/01-operacao-telemarketing/dados
+   git clone https://github.com/ruanitowebdev/portfolio-analise-dados.git
+   cd portfolio-analise-dados
+   uv sync
    ```
-2. Gere a base fictícia (requer Python 3):
+2. O banco `BaseAnalitica.db` já vem pronto. Para recriá-lo, **apague o arquivo antes** (a carga acrescenta linhas e duplicaria os dados) e execute, na raiz do projeto:
    ```bash
-   python gerar_base.py
+   uv run main.py
    ```
-3. Abra o dashboard em `powerbi/` ou a planilha em `excel/`.
+3. No Windows, crie uma fonte de dados ODBC (DSN) chamada `banking call data`, apontando para `BaseAnalitica.db`.
+4. Abra o relatório desejado:
+   - **Excel:** [`Callcenter/report Excel/`](./Callcenter/report%20Excel). Na versão `.xlsm`, habilite as macros e use `Atualizar_relatorio`.
+   - **Power BI:** [`Callcenter/report BI/Baking_call_Reports.pbip`](./Callcenter/report%20BI/Baking_call_Reports.pbip), e clique em **Atualizar**.
 
-**Conexão com o banco:** o Power BI e o Excel acessam o SQLite via **driver ODBC**. Se preferir não instalar nada, o script também exporta as views em **CSV**, que podem ser importados diretamente.
+## 📚 Fonte dos dados
 
----
+[Bank Marketing, UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/222/bank+marketing): campanhas telefônicas de um banco português (2008 a 2010), dados públicos sob licença **CC BY 4.0**.
 
-## 📚 Fontes dos dados
+Moro, S., Rita, P., & Cortez, P. (2014). *Bank Marketing* [Dataset]. https://doi.org/10.24432/C5K306
 
-- **Projeto 1:** base 100% fictícia, gerada por script, com cenários como operador abaixo da meta, queda no fim do mês e dia de pico.
-- **Projeto 2:** `[nome da base, link e licença]`
-- **Projeto 3:** `[nome da base, link e licença]`
+O dicionário das colunas está em [`Callcenter/dataset/README.md`](./Callcenter/dataset/README.md).
 
-Nenhum dado de empresa real ou de empregador é utilizado neste repositório.
+## 👤 Autor
 
----
+**Ruanito Amaral Mota**, analista de dados com 1 ano de experiência em operações de telemarketing, com relatórios financeiros, de produtividade e de KPIs.
 
-## 💡 Excel ou Power BI?
-
-- **Excel** é ideal para quem quer continuar na planilha, com relatórios automatizados e fechamento em poucos cliques.
-- **Power BI** é ideal para quem quer um painel interativo, visual e compartilhável.
-
-No projeto 1, a mesma necessidade foi entregue nas duas versões.
-
----
-
-## 🤝 Vamos conversar?
-
-Me conte o que você precisa acompanhar e eu te mostro, sem complicação, o melhor caminho.
-
-📩 [Fale comigo no 99Freelas](https://www.99freelas.com.br/user/ruanito-amaral-mota)
+📩 [LinkedIn](https://www.linkedin.com/in/ruanito-amaral-mota-b74714221/) · [99Freelas](https://www.99freelas.com.br/user/ruanito-amaral-mota)
